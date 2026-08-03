@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر نور | تسوق بكل سهولة</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: #6c47ff;
+      --primary-dark: #4f2fe0;
+      --accent: #ff6b6b;
+      --bg: #f8f7ff;
+      --card-bg: #ffffff;
+      --text: #1a1a2e;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span { color: var(--accent); }
+
+    .search-bar {
+      flex: 1;
+      max-width: 460px;
+      display: flex;
+      border: 2px solid var(--border);
+      border-radius: 50px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar:focus-within { border-color: var(--primary); }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      background: transparent;
+    }
+
+    .search-bar button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+
+    .search-bar button:hover { background: var(--primary-dark); }
+
+    .header-actions { display: flex; gap: 12px; align-items: center; }
+
+    .btn-icon {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.4rem;
+      color: var(--text);
+      position: relative;
+      padding: 6px;
+      border-radius: 50%;
+      transition: background 0.2s;
+    }
+
+    .btn-icon:hover { background: var(--bg); }
+
+    .cart-badge {
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #a855f7 100%);
+      color: #fff;
+      padding: 72px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 50%;
+      top: -200px; left: -100px;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 50%;
+      bottom: -100px; right: -50px;
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      opacity: 0.88;
+      margin-bottom: 32px;
+    }
+
+    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--primary);
+      padding: 14px 32px;
+      border-radius: 50px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 14px 32px;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.6);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover { background: rgba(255,255,255,0.15); }
+
+    /* ===== CATEGORIES ===== */
+    .section { max-width: 1200px; margin: 0 auto; padding: 60px 24px; }
+
+    .section-title {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle { color: var(--muted); margin-bottom: 36px; font-size: 0.97rem; }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 16px;
+    }
+
+    .category-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 28px 16px;
+      text-align: center;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      color: var(--text);
+      display: block;
+    }
+
+    .category-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 28px rgba(108,71,255,0.12);
+    }
+
+    .category-card .icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .category-card .label { font-weight: 600; font-size: 0.9rem; }
+
+    /* ===== PRODUCTS ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      transition: transform 0.25s, box-shadow 0.25s;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 5rem;
+      position: relative;
+    }
+
+    .badge-sale {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .badge-new {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #10b981;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 50px;
+    }
+
+    .product-info { padding: 18px; }
+
+    .product-name {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .product-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 12px; }
+
+    .product-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .product-price { font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+    .product-price .old { text-decoration: line-through; color: var(--muted); font-size: 0.85rem; font-weight: 400; margin-right: 6px; }
+
+    .stars { color: #f59e0b; font-size: 0.85rem; }
+
+    .btn-cart {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .btn-cart:hover { background: var(--primary-dark); transform: scale(1.02); }
+
+    /* ===== BANNER ===== */
+    .banner {
+      background: linear-gradient(135deg, #ff6b6b, #ffa35c);
+      border-radius: 24px;
+      padding: 48px 40px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .banner h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: 8px; }
+    .banner p { opacity: 0.88; margin-bottom: 20px; }
+
+    .banner-emoji { font-size: 6rem; line-height: 1; }
+
+    .btn-white {
+      background: #fff;
+      color: #ff6b6b;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+      display: inline-block;
+      text-decoration: none;
+    }
+
+    .btn-white:hover { transform: scale(1.04); }
+
+    /* ===== CART DRAWER ===== */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.4);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .overlay.open { opacity: 1; pointer-events: all; }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0; left: 0;
+      width: 360px;
+      height: 100%;
+      background: #fff;
+      z-index: 201;
+      box-shadow: 4px 0 32px rgba(0,0,0,0.15);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cart-header h3 { font-size: 1.2rem; font-weight: 700; }
+
+    .btn-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .cart-items { flex: 1; overflow-y: auto; padding: 16px 24px; }
+
+    .cart-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-icon { font-size: 2.2rem; }
+
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 600; font-size: 0.95rem; }
+    .cart-item-price { color: var(--primary); font-weight: 700; font-size: 0.9rem; }
+
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      background: var(--bg);
+      border: none;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qty-btn:hover { background: var(--border); }
+
+    .cart-empty {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+    }
+
+    .cart-empty .icon { font-size: 4rem; margin-bottom: 12px; }
+
+    .cart-footer {
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.75);
+      padding: 48px 24px 24px;
+      margin-top: 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 32px;
+      margin-bottom: 40px;
+    }
+
+    .footer-col h4 { color: #fff; font-size: 1rem; margin-bottom: 14px; }
+
+    .footer-col a {
+      display: block;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: #fff; }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 20px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    /* ===== TOAST ===== */
+    .toast {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1a1a2e;
+      color: #fff;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      z-index: 300;
+      transition: transform 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 600px) {
+      .search-bar { display: none; }
+      .hero { padding: 48px 16px; }
+      .cart-drawer { width: 100%; }
+      .banner { flex-direction: column; text-align: center; }
+      .banner-emoji { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">متجر <span>نور</span></a>
+
+    <div class="search-bar">
+      <input type="text" placeholder="ابحث عن منتج..." />
+      <button>🔍</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-icon" title="المفضلة">🤍</button>
+      <button class="btn-icon" id="cartBtn" title="السلة" onclick="toggleCart()">
+        🛒
+        <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>كل ما تحتاجه في مكان واحد ✨</h1>
+    <p>اكتشف آلاف المنتجات بأفضل الأسعار وتوصيل سريع لباب منزلك</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">تسوق الآن</a>
+      <a href="#offers" class="btn-outline">العروض الحصرية</a>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <p class="section-title">تسوق حسب الفئة</p>
+  <p class="section-subtitle">اختر من بين أكثر من 20 فئة متنوعة</p>
+  <div class="categories-grid">
+    <a href="#" class="category-card"><div class="icon">📱</div><div class="label">إلكترونيات</div></a>
+    <a href="#" class="category-card"><div class="icon">👗</div><div class="label">أزياء</div></a>
+    <a href="#" class="category-card"><div class="icon">🏠</div><div class="label">المنزل</div></a>
+    <a href="#" class="category-card"><div class="icon">💄</div><div class="label">جمال وعناية</div></a>
+    <a href="#" class="category-card"><div class="icon">⚽</div><div class="label">رياضة</div></a>
+    <a href="#" class="category-card"><div class="icon">📚</div><div class="label">كتب</div></a>
+    <a href="#" class="category-card"><div class="icon">🎮</div><div class="label">ألعاب</div></a>
+    <a href="#" class="category-card"><div class="icon">🍔</div><div class="label">طعام</div></a>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<div class="section" id="products">
+  <p class="section-title">المنتجات المميزة</p>
+  <p class="section-subtitle">أكثر المنتجات مبيعًا هذا الأسبوع</p>
+  <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- BANNER -->
+<div class="section" id="offers">
+  <div class="banner">
+    <div>
+      <h2>خصم 50% على الإلكترونيات! 🔥</h2>
+      <p>عرض محدود ينتهي خلال 24 ساعة — لا تفوّت الفرصة</p>
+      <a href="#" class="btn-white">اشتري الآن</a>
+    </div>
+    <div class="banner-emoji">⚡</div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>متجر نور</h4>
+      <p style="font-size:0.9rem;margin-bottom:12px;">وجهتك الأولى للتسوق الذكي في الوطن العربي.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <a href="#">الصفحة الرئيسية</a>
+      <a href="#">المنتجات</a>
+      <a href="#">العروض</a>
+      <a href="#">من نحن</a>
+    </div>
+    <div class="footer-col">
+      <h4>خدمة العملاء</h4>
+      <a href="#">تتبع طلبك</a>
+      <a href="#">إرجاع المنتجات</a>
+      <a href="#">الأسئلة الشائعة</a>
+      <a href="#">تواصل معنا</a>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <a href="#">📧 support@noor-store.com</a>
+      <a href="#">📞 920-000-000</a>
+      <a href="#">🐦 تويتر</a>
+      <a href="#">📸 إنستغرام</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 متجر نور — جميع الحقوق محفوظة
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3>🛒 سلة التسوق</h3>
+    <button class="btn-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="icon">🛒</div>
+      <p>السلة فارغة</p>
+      <p style="font-size:0.85rem;margin-top:4px;">أضف منتجات لتبدأ التسوق</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>المجموع</span>
+      <span id="cartTotal">0 ر.س</span>
+    </div>
+    <button class="btn-cart" onclick="checkout()">متابعة الدفع →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  const PRODUCTS = [
+    { id: 1, name: 'سماعات لاسلكية Pro', desc: 'جودة صوت استثنائية وعزل ضوضاء', price: 299, oldPrice: 499, icon: '🎧', bg: '#f0f0ff', badge: 'sale', rating: 4.8 },
+    { id: 2, name: 'ساعة ذكية Series X', desc: 'تتبع صحتك على مدار الساعة', price: 699, oldPrice: null, icon: '⌚', bg: '#f0fff4', badge: 'new', rating: 4.9 },
+    { id: 3, name: 'حقيبة جلدية فاخرة', desc: 'تصميم عصري من جلد طبيعي', price: 450, oldPrice: 600, icon: '👜', bg: '#fff7ed', badge: 'sale', rating: 4.6 },
+    { id: 4, name: 'حذاء رياضي Air', desc: 'مريح وخفيف للتمارين اليومية', price: 380, oldPrice: null, icon: '👟', bg: '#fff0f0', badge: null, rating: 4.7 },
+    { id: 5, name: 'لابتوب UltraBook', desc: 'معالج i7 وشاشة OLED 14 بوصة', price: 3499, oldPrice: 4200, icon: '💻', bg: '#f5f0ff', badge: 'sale', rating: 4.9 },
+    { id: 6, name: 'كاميرا مرايا Pro', desc: '24MP لصور احترافية رائعة', price: 2799, oldPrice: null, icon: '📸', bg: '#fffbf0', badge: 'new', rating: 4.8 },
+    { id: 7, name: 'عطر ميستيك', desc: 'رائحة خشبية مميزة تدوم طويلًا', price: 220, oldPrice: 320, icon: '🌸', bg: '#fdf0ff', badge: 'sale', rating: 4.5 },
+    { id: 8, name: 'مكبر صوت بلوتوث', desc: 'صوت 360 درجة بطارية 24 ساعة', price: 199, oldPrice: null, icon: '🔊', bg: '#f0f8ff', badge: null, rating: 4.7 },
+  ];
+
+  let cart = [];
+
+  function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    grid.innerHTML = PRODUCTS.map(p => `
+      <div class="product-card">
+        <div class="product-image" style="background:${p.bg}">
+          ${p.icon}
+          ${p.badge === 'sale' ? '<span class="badge-sale">خصم</span>' : ''}
+          ${p.badge === 'new' ? '<span class="badge-new">جديد</span>' : ''}
+        </div>
+        <div class="product-info">
+          <div class="product-name">${p.name}</div>
+          <div class="product-desc">${p.desc}</div>
+          <div class="stars">${'★'.repeat(Math.floor(p.rating))}${'☆'.repeat(5 - Math.floor(p.rating))} <span style="color:#6b7280">(${p.rating})</span></div>
+          <div class="product-footer" style="margin-top:10px">
+            <div class="product-price">
+              ${p.oldPrice ? `<span class="old">${p.oldPrice} ر.س</span>` : ''}
+              ${p.price} ر.س
+            </div>
+          </div>
+          <button class="btn-cart" onclick="addToCart(${p.id})">أضف للسلة 🛒</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id) {
+    const product = PRODUCTS.find(p => p.id === id);
+    const existing = cart.find(i => i.id === id);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+    updateCart();
+    showToast(`✅ تم إضافة "${product.name}" للسلة`);
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(i => i.id !== id);
+    updateCart();
+  }
+
+  function changeQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) removeFromCart(id);
+    else updateCart();
+  }
+
+  function updateCart() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+    document.getElementById('cartCount').textContent = count;
+
+    const itemsEl = document.getElementById('cartItems');
+    const footerEl = document.getElementById('cartFooter');
+
+    if (cart.length === 0) {
+      itemsEl.innerHTML = `<div class="cart-empty"><div class="icon">🛒</div><p>السلة فارغة</p><p style="font-size:0.85rem;margin-top:4px;">أضف منتجات لتبدأ التسوق</p></div>`;
+      footerEl.style.display = 'none';
+    } else {
+      itemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-item-icon">${item.icon}</div>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${item.name}</div>
+            <div class="cart-item-price">${item.price * item.qty} ر.س</div>
+          </div>
+          <div class="cart-item-qty">
+            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id}, +1)">+</button>
+          </div>
+        </div>
+      `).join('');
+      footerEl.style.display = 'block';
+      document.getElementById('cartTotal').textContent = total.toLocaleString('ar') + ' ر.س';
+    }
+  }
+
+  function toggleCart() {
+    document.getElementById('cartDrawer').classList.toggle('open');
+    document.getElementById('overlay').classList.toggle('open');
+  }
+
+  function checkout() {
+    showToast('🎉 شكرًا! سيتم التواصل معك قريبًا');
+    cart = [];
+    updateCart();
+    toggleCart();
+  }
+
+  let toastTimer;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+  }
+
+  renderProducts();
+</script>
+</body>
+</html>
